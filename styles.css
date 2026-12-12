@@ -1,0 +1,276 @@
+:root {
+  --bg: #0b0b0d;
+  --text: #f5f5f7;
+  --muted: #a8a8b3;
+  --accent: #65b7a5;
+  --line: rgba(245, 245, 247, 0.12);
+  --max: 40rem;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+
+a:visited {
+  color: var(--accent);
+}
+
+a:hover {
+  color: #8fd0c2;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(101, 183, 165, 0.35);
+  color: var(--text);
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: 0;
+  transform: translateY(-120%);
+  padding: 0.5rem 0.75rem;
+  background: var(--text);
+  color: var(--bg);
+  z-index: 2;
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.wrap {
+  width: min(var(--max), calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+.site-header {
+  padding-block: 1.25rem;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.75rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.brand:visited {
+  color: var(--text);
+}
+
+.brand img,
+.hero-logo {
+  display: block;
+  mix-blend-mode: screen;
+}
+
+.brand img {
+  width: 2rem;
+  height: 2rem;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.35rem;
+}
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding-block: 0.45rem;
+}
+
+.nav a:visited {
+  color: var(--muted);
+}
+
+.nav a:hover {
+  color: var(--text);
+}
+
+.nav a[aria-current="page"] {
+  color: var(--text);
+  box-shadow: inset 0 -1px 0 var(--accent);
+}
+
+.nav a[aria-current="page"]:visited {
+  color: var(--text);
+}
+
+.prose {
+  padding-block: 2.75rem 4.5rem;
+}
+
+.hero-logo {
+  width: 6.75rem;
+  height: auto;
+}
+
+h1 {
+  margin: 1.35rem 0 0.85rem;
+  font-size: clamp(2.35rem, 6vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.home h1 {
+  margin-bottom: 1.75rem;
+}
+
+.page-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.disclaimer {
+  margin: 2.25rem 0 0;
+  max-width: 26rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.page-links a {
+  font-weight: 600;
+}
+
+.prose h1 {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  margin-top: 0.25rem;
+}
+
+.meta {
+  margin: 0;
+  color: var(--muted);
+}
+
+.prose h2 {
+  margin: 2.75rem 0 0.75rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.prose p,
+.prose li {
+  max-width: 38rem;
+  overflow-wrap: anywhere;
+}
+
+.prose ul,
+.prose ol {
+  margin: 0.75rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.prose li + li {
+  margin-top: 0.45rem;
+}
+
+.prose p {
+  margin: 0.85rem 0 0;
+}
+
+.site-footer {
+  padding-block: 1.5rem 2rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.site-footer p {
+  margin: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.home {
+  padding-block: 1.75rem 3.5rem;
+}
+
+@media (min-width: 720px) {
+  .site-header {
+    padding-block: 1.5rem;
+  }
+
+  .home {
+    padding-block: 2.75rem 4.5rem;
+  }
+
+  .prose {
+    padding-block: 4.25rem 6rem;
+  }
+
+  .hero-logo {
+    width: 7.5rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .brand img,
+  .hero-logo {
+    mix-blend-mode: normal;
+  }
+
+  .nav a[aria-current="page"] {
+    text-decoration: underline;
+    box-shadow: none;
+  }
+}
